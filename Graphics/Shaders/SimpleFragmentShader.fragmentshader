@@ -1,0 +1,18 @@
+#version 330 core
+
+in vec2 Tex;
+
+// Ouput data
+out vec3 color;
+uniform sampler2D myTextureSampler;
+in vec3 pixelcolor;
+
+//uniform int case;
+void main()
+{
+if (pixelcolor.r==0.0 && pixelcolor.g==0.0 && pixelcolor.b==0.0)
+         color= texture(myTextureSampler,Tex).rgb;
+else
+          color= pixelcolor;
+
+}
